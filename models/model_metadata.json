@@ -1,4 +1,4 @@
-﻿{
+{
   "project": {
     "name": "Face Recognition using HOG and SVM",
     "description": "Closed-set face identity classification using HOG features and SVM",
@@ -12,7 +12,16 @@
     "total_images": 1288,
     "number_of_classes": 7,
     "image_height": 62,
-    "image_width": 47
+    "image_width": 47,
+    "class_names": [
+      "Ariel Sharon",
+      "Colin Powell",
+      "Donald Rumsfeld",
+      "George W Bush",
+      "Gerhard Schroeder",
+      "Hugo Chavez",
+      "Tony Blair"
+    ]
   },
   "preprocessing": {
     "test_size": 0.2,
