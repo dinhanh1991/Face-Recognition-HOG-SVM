@@ -1,4 +1,3 @@
-
 """
 Prediction module.
 
@@ -14,36 +13,37 @@ from src.feature_extraction import extract_hog_features
 def predict_face(
     image: np.ndarray,
     model,
-    class_names: list[str]
+    class_names: list[str],
 ) -> str:
     """
-    Predict the identity of a single face image.
+    Predict the identity of a single grayscale face image.
 
-    Args:
-        image: Grayscale face image with shape (height, width).
-        model: Trained SVM classifier.
-        class_names: Names corresponding to model class labels.
-
-    Returns:
-        Predicted identity name.
-
-    Raises:
-        ValueError: If the input image or class mapping is invalid.
+    class_names must be ordered by the numeric class labels:
+    class_names[0] is the name for label 0, and so on.
     """
-    if len(class_names) != len(model.classes_):
+    if not hasattr(model, "classes_") or not hasattr(model, "n_features_in_"):
+        raise ValueError("Model must be a fitted classifier.")
+
+    model_classes = np.asarray(model.classes_)
+    expected_classes = np.arange(len(class_names))
+
+    if not np.array_equal(model_classes, expected_classes):
         raise ValueError(
-            "Number of class names must match model classes."
+            "Model classes must be consecutive integer labels starting at 0."
         )
+
+    if not class_names or not all(
+        isinstance(name, str) and name.strip() for name in class_names
+    ):
+        raise ValueError("class_names must contain non-empty strings.")
 
     features = extract_hog_features(image)
 
-    predicted_label = model.predict(features)[0]
+    if features.shape[1] != model.n_features_in_:
+        raise ValueError(
+            f"Feature dimension mismatch: expected {model.n_features_in_}, "
+            f"got {features.shape[1]}."
+        )
 
-    class_mapping = dict(
-        zip(model.classes_, class_names)
-    )
-
-    if predicted_label not in class_mapping:
-        raise ValueError("Predicted label is not in class mapping.")
-
-    return class_mapping[predicted_label]
+    predicted_label = int(model.predict(features)[0])
+    return class_names[predicted_label]
