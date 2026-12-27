@@ -1,0 +1,67 @@
+﻿{
+  "project": {
+    "name": "Face Recognition using HOG and SVM",
+    "description": "Closed-set face identity classification using HOG features and SVM",
+    "dataset": "Labeled Faces in the Wild (LFW)",
+    "dataset_source": "scikit-learn fetch_lfw_people"
+  },
+  "dataset_config": {
+    "min_faces_per_person": 70,
+    "resize": 0.5,
+    "color": false,
+    "total_images": 1288,
+    "number_of_classes": 7,
+    "image_height": 62,
+    "image_width": 47
+  },
+  "preprocessing": {
+    "test_size": 0.2,
+    "train_size": 0.8,
+    "stratify": true,
+    "random_state": 42
+  },
+  "feature_extraction": {
+    "algorithm": "Histogram of Oriented Gradients (HOG)",
+    "orientations": 9,
+    "pixels_per_cell": [8, 8],
+    "cells_per_block": [2, 2],
+    "block_norm": "L2-Hys",
+    "feature_dimension": 864
+  },
+  "model": {
+    "algorithm": "Support Vector Machine (SVM)",
+    "kernel": "rbf",
+    "C": 10,
+    "gamma": "scale",
+    "scaler": "passthrough",
+    "number_of_classes": 7
+  },
+  "optimization": {
+    "method": "GridSearchCV",
+    "cross_validation": "StratifiedKFold",
+    "n_splits": 5,
+    "scoring": "f1_macro",
+    "best_cv_macro_f1": 0.8521,
+    "best_cv_train_f1": 1.0
+  },
+  "evaluation": {
+    "test_samples": 258,
+    "accuracy": 0.9302,
+    "macro_precision": 0.9536,
+    "macro_recall": 0.8826,
+    "macro_f1": 0.9112,
+    "weighted_precision": 0.9334,
+    "weighted_recall": 0.9302,
+    "weighted_f1": 0.9280,
+    "correct_predictions": 240,
+    "incorrect_predictions": 18
+  },
+  "reproducibility": {
+    "random_state": 42,
+    "python_version": "3.13.18",
+    "numpy_version": "2.4.6",
+    "scikit_learn_version": "1.6.1",
+    "scikit_image_version": "0.25.2",
+    "joblib_version": "1.6.0"
+  }
+}
